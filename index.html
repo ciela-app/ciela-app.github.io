@@ -492,8 +492,6 @@
   }
 
   /* ── helped band ─────────────────────────────────────────────── */
-  .helped-band{padding:28px 0;border-top:1px solid var(--rule-soft);}
-  .helped-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
   .helped-btn{
     display:inline-flex;align-items:center;gap:9px;
     background:none;border:1px solid var(--rule);border-radius:99px;
@@ -1022,6 +1020,19 @@
       <p style="margin-top:16px;font-size:12px;color:rgba(255,255,255,.6);text-align:center;line-height:1.6;">
         <strong style="color:rgba(255,255,255,.8);">Windows users:</strong> If Windows shows a "Windows protected your PC" warning, click <strong style="color:rgba(255,255,255,.8);">More info</strong> → <strong style="color:rgba(255,255,255,.8);">Run anyway.</strong> This is normal for independent apps — every Ciela release is verified on VirusTotal (see links below).
       </p>
+      <!-- ─── HELPED ME ─── -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <button class="helped-btn" id="helped-btn" onclick="cielaHelped()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            It helped me
+          </button>
+          <span class="helped-count" id="helped-count"></span>
+        </div>
+        <a href="contact.html" class="helped-say" style="color:rgba(255,255,255,.5);border-bottom-color:rgba(255,255,255,.18);">Something to say? →</a>
+      </div>
+      <!-- ─────────────── -->
+
       <div class="micro">WINDOWS 10+ · macOS (INTEL + APPLE SILICON) · LINUX (AMD64)</div>
       <div class="micro" style="margin-top:10px;">ALL PLATFORM BINARIES COMPILED BY GITHUB ACTIONS &nbsp;·&nbsp; <a href="https://github.com/Opoohwan/Ciela/releases" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.15);">FULL RELEASE HISTORY ON GITHUB ↗</a></div>
       <div class="micro" style="margin-top:10px;">VIRUSTOTAL v0.9.11: <a href="https://www.virustotal.com/gui/file/246419c490d94aad178780153704e9164ac7cd3090c54634d95a4ca801adc4f3" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.15);">WINDOWS 4/70</a> &nbsp;&middot;&nbsp; <a href="https://www.virustotal.com/gui/file/44f884f036f6541f323b76753b3c85493f808a1a642c80c9ac1f1d99c7b410c2" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.15);">macOS 0/61</a> &nbsp;&middot;&nbsp; <a href="https://www.virustotal.com/gui/file/26832209196ac7698c62c2472674d28e91d9d7da6ce15d400aa61b036f437598" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.15);">APPIMAGE 0/62</a> &nbsp;&middot;&nbsp; <a href="https://www.virustotal.com/gui/file/6de951ed83c96fefe13a60b365b72bcac6a7d09079e1e254d43ecd14cc12e3cc" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.15);">DEB 0/61</a> &nbsp;&middot;&nbsp; <a href="https://www.virustotal.com/gui/file/d9c63fe873bcd5e7b057887f9e1f0ee10f69f74abe37692a002968a1282cb49e" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.15);">RPM 0/60</a></div>
@@ -1030,19 +1041,6 @@
   </div>
 </section>
 
-<!-- ─── HELPED ME ───────────────────────────────────────────────────── -->
-<section class="helped-band">
-  <div class="wide helped-inner">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-      <button class="helped-btn" id="helped-btn" onclick="cielaHelped()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        It helped me
-      </button>
-      <span class="helped-count" id="helped-count"></span>
-    </div>
-    <a href="contact.html" class="helped-say">Something to say? →</a>
-  </div>
-</section>
 
 <!-- ─── FAQ ────────────────────────────────────────────────────────── -->
 <section id="faq" class="bay tight">
