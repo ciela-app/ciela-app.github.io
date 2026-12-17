@@ -490,6 +490,27 @@
     section.bay{padding:72px 0;}
     section.bay.tight{padding:48px 0;}
   }
+
+  /* ── helped band ─────────────────────────────────────────────── */
+  .helped-band{padding:28px 0;border-top:1px solid var(--rule-soft);}
+  .helped-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .helped-btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:none;border:1px solid var(--rule);border-radius:99px;
+    padding:9px 18px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink-2);
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .helped-btn:hover{border-color:var(--sage);color:var(--sage-deep);}
+  .helped-btn svg{flex-shrink:0;transition:fill .15s;}
+  .helped-btn.helped-done{border-color:var(--sage);color:var(--sage-deep);cursor:default;pointer-events:none;}
+  .helped-btn.helped-done svg{fill:var(--sage);}
+  .helped-count{font-size:13px;color:var(--ink-3);font-family:"Geist Mono",monospace;letter-spacing:.02em;}
+  .helped-say{font-size:13.5px;color:var(--ink-3);border-bottom:1px solid var(--rule-soft);transition:color .15s,border-color .15s;white-space:nowrap;}
+  .helped-say:hover{color:var(--ink);border-color:var(--ink-3);}
+  @media(max-width:600px){
+    .helped-inner{justify-content:center;text-align:center;}
+    .helped-say{margin-top:4px;}
+  }
 </style>
 </head>
 <body>
@@ -1009,6 +1030,20 @@
   </div>
 </section>
 
+<!-- ─── HELPED ME ───────────────────────────────────────────────────── -->
+<section class="helped-band">
+  <div class="wide helped-inner">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <button class="helped-btn" id="helped-btn" onclick="cielaHelped()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        It helped me
+      </button>
+      <span class="helped-count" id="helped-count"></span>
+    </div>
+    <a href="contact.html" class="helped-say">Something to say? →</a>
+  </div>
+</section>
+
 <!-- ─── FAQ ────────────────────────────────────────────────────────── -->
 <section id="faq" class="bay tight">
   <div class="wide">
@@ -1158,6 +1193,49 @@
       if (total > 0) document.getElementById('dl-count').textContent = total.toLocaleString();
     })
     .catch(function() {});
+</script>
+<script>
+  (function () {
+    var KEY = 'ciela_helped_v1';
+    var btn = document.getElementById('helped-btn');
+    var countEl = document.getElementById('helped-count');
+
+    function setDone() {
+      btn.classList.add('helped-done');
+      btn.disabled = true;
+    }
+
+    function showCount(n) {
+      if (n > 0) countEl.textContent = n.toLocaleString() + (n === 1 ? ' person said it helped' : ' people said it helped');
+    }
+
+    // Fetch public counter from GoatCounter (requires public access enabled in GC settings)
+    fetch('https://ciela.goatcounter.com/counter/helped-me.json')
+      .then(function (r) { return r.json(); })
+      .then(function (d) { showCount(parseInt(d.count) || 0); })
+      .catch(function () {});
+
+    // Restore done state from localStorage
+    try { if (localStorage.getItem(KEY)) setDone(); } catch (e) {}
+
+    window.cielaHelped = function () {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      setDone();
+      // Optimistic count bump
+      var n = parseInt((countEl.textContent || '').replace(/[^0-9]/g, '') || '0') + 1;
+      showCount(n);
+      // Fire GoatCounter event (script is async — poll until ready, max 3s)
+      var attempts = 0;
+      var fire = setInterval(function () {
+        if (window.goatcounter && window.goatcounter.count) {
+          clearInterval(fire);
+          window.goatcounter.count({ path: 'helped-me', title: 'It helped me', event: true });
+        } else if (++attempts > 30) {
+          clearInterval(fire);
+        }
+      }, 100);
+    };
+  })();
 </script>
 <script data-goatcounter="https://ciela.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
